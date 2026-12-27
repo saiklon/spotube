@@ -1,23 +1,12 @@
-# Spotube Web — 0.1 (experimental)
+# Spotube Web — 0.2 (experimental)
+Browser-native companion to the original AGPL-3.0 project, maintained in the saiklon fork.
 
-Independent browser prototype in the saiklon fork of Spotube. Upstream: https://github.com/team-spotube/spotube.
+Run by opening index.html or serving the web directory with a static HTTP server. No build dependencies.
 
-## Run locally
+- Online metadata search using iTunes Search API (songs, albums, artists), with MusicBrainz metadata fallback. The selected query is sent to these catalog providers. Album art from Apple is displayed only next to links opening the corresponding store entry. External catalog playback is delegated to the official service. No preview audio, stream extraction or protected music downloads.
+- Local authorized files are played by HTML audio, never uploaded. Local files, queue and local favorites last for the current browser session. Online favorites persist on the device.
+- Browser support and network availability vary. If catalogs are unreachable, the UI shows an honest error and link to the official search.
 
-Open `index.html` in a modern browser, or serve this directory with `python3 -m http.server 8080` and open http://localhost:8080. No build steps, external CDN, account, API key, or external music service needed.
+The upstream Kotlin/Rust plugin and audio engines are not ported. Spotube's original code and copyright notices remain unchanged; this web module is AGPL-3.0.
 
-Import audio files you own or are authorized to play. The browser uses its native HTML audio decoder and local object URLs. No audio is uploaded or retrieved from the internet. This does not port the original Kotlin/Rust playback engine, its plugin ecosystem, or any streaming service integration.
-
-Implemented: local import, playback, seek, volume, search, session favorites, queue, shuffle and repeat. Files and preferences are session-only. Actual format support depends on the browser. No cloud synchronization, metadata tags, persisted library, or offline installation yet.
-
-The original project's copyright notices and AGPL-3.0 license remain in the fork. This experimental web module is distributed under AGPL-3.0 as well.
-
-## Manual smoke test
-
-1. Open index.html; confirm an empty library and disabled playback controls.
-2. Import two authorized local audio files; confirm both appear.
-3. Play and pause, seek after duration loads, and change volume.
-4. Search by filename, add a favorite, view Favorites and Queue.
-5. Play the next/previous file; toggle repeat and shuffle.
-6. Reload: files are intentionally cleared and no upload occurs.
-7. Test on a mobile browser and with keyboard navigation.
+Test plan: search by artist, song and album; check real results or explicit connection failure; open service links; save/remove favorites; import local audio; play/pause, seek, queue; confirm responsive layout.
